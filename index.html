@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https: http:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#edf1f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#13201f" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Journal">
+<title>Journal</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/192.png">
+<link rel="apple-touch-icon" href="icons/180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <button id="open-list" type="button">Journées</button>
+  <h1 id="title"></h1>
+  <button id="open-settings" type="button">Réglages</button>
+</header>
+
+<main id="messages" aria-live="polite"></main>
+
+<form id="composer">
+  <label class="sr" for="input">Écrire dans le journal</label>
+  <textarea id="input" rows="1" placeholder="Écris ici…" autocomplete="off"></textarea>
+  <button id="send" class="primary" type="submit">Envoyer</button>
+</form>
+
+<dialog id="list-dialog" aria-labelledby="list-title">
+  <div class="bar"><h2 id="list-title">Journées</h2><button type="button" data-close>Fermer</button></div>
+  <label class="sr" for="search">Rechercher</label>
+  <input id="search" type="search" placeholder="Rechercher dans le journal">
+  <ul id="days"></ul>
+</dialog>
+
+<dialog id="settings-dialog" aria-labelledby="settings-title">
+  <div class="bar"><h2 id="settings-title">Réglages</h2><button type="button" data-close>Fermer</button></div>
+
+  <section>
+    <h3>Intelligence artificielle</h3>
+    <label for="provider">Fournisseur</label>
+    <select id="provider"></select>
+    <p id="provider-note" class="note"></p>
+    <label for="url">URL de l'API</label>
+    <input id="url" type="url" autocapitalize="off" spellcheck="false">
+    <label for="key">Clé API</label>
+    <input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <p class="note">Gardée en clair sur cet appareil, jamais incluse dans l'export.</p>
+    <label for="model">Modèle</label>
+    <input id="model" list="models" autocapitalize="off" spellcheck="false" placeholder="Charge la liste ou saisis un nom">
+    <datalist id="models"></datalist>
+    <button id="load-models" type="button">Tester et charger les modèles</button>
+    <select id="model-list" aria-label="Modèles disponibles" hidden></select>
+    <p id="ai-status" class="status" role="status"></p>
+    <label for="prompt">Consigne donnée à l'IA</label>
+    <textarea id="prompt" rows="6"></textarea>
+    <button id="reset-prompt" type="button">Rétablir la consigne d'origine</button>
+  </section>
+
+  <section>
+    <h3>Sauvegarde chiffrée</h3>
+    <p class="note">Le journal n'existe que sur cet appareil. Sans le mot de passe, une sauvegarde est irrécupérable.</p>
+    <label for="pass">Mot de passe de la sauvegarde (12 caractères minimum)</label>
+    <input id="pass" type="password" autocomplete="off">
+    <div class="row">
+      <button id="export" type="button">Exporter</button>
+      <button id="import" type="button">Importer</button>
+    </div>
+    <input id="file" type="file" hidden>
+    <p id="backup-status" class="status" role="status"></p>
+  </section>
+
+  <section>
+    <h3>Effacer</h3>
+    <button id="wipe" class="danger" type="button">Effacer journal et réglages</button>
+  </section>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
